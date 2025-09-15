@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% load widget_tweaks %}
+
+{% block content %}
+<style>
+  body {
+    background: #f7f4ed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #4a3c2b;
+  }
+
+  .contact-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    margin: 60px auto;
+    max-width: 1100px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.08);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .contact-image {
+    flex: 1 1 400px;
+    background: url('https://i.insider.com/61f4565945edd800183b3a87?width=1200&format=jpeg') center/cover no-repeat;
+    min-height: 500px;
+  }
+
+  .contact-content {
+    flex: 1 1 600px;
+    background: linear-gradient(to right, #fffaf4, #f3eee8);
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  h2.contact-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: #a77e4e;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .contact-details p {
+    margin: 1rem 0;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    color: #5c4936;
+  }
+
+  .contact-details p svg {
+    margin-right: 12px;
+    fill: #a77e4e;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+  }
+
+  form.contact-form {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  form.contact-form input,
+  form.contact-form textarea {
+    padding: 1.1rem 1.5rem;
+    font-size: 1.1rem;
+    border: 2px solid #d8c3a4;
+    border-radius: 14px;
+    background-color: #fffef9;
+    color: #4e3b2a;
+    transition: 0.3s;
+  }
+
+  form.contact-form input:focus,
+  form.contact-form textarea:focus {
+    border-color: #a87c47;
+    outline: none;
+    background-color: #fff8eb;
+  }
+
+  form.contact-form textarea {
+    min-height: 140px;
+    resize: vertical;
+  }
+
+  button[type="submit"] {
+    padding: 1.2rem;
+    background: linear-gradient(135deg, #b88d4c, #a07438);
+    color: #fffefb;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(184, 141, 76, 0.3);
+  }
+
+  button[type="submit"]:hover {
+    background: linear-gradient(135deg, #c9a75c, #8c6431);
+    box-shadow: 0 12px 36px rgba(201, 167, 92, 0.4);
+  }
+
+  .success-message {
+    color: #3e7a47;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .contact-container {
+      flex-direction: column;
+      margin: 30px 16px;
+    }
+    .contact-image {
+      min-height: 300px;
+    }
+    h2.contact-heading {
+      font-size: 2.2rem;
+      text-align: center;
+    }
+  }
+</style>
+
+<div class="contact-container">
+
+  <div class="contact-image" aria-hidden="true"></div>
+
+  <div class="contact-content">
+    <h2 class="contact-heading">Get in Touch</h2>
+
+    <div class="contact-details" aria-label="Contact Info">
+      <p>
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z" fill="none"/><path d="M20 4H4c-1.1 0-2 .9-2 2v0 12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 8l8 5 8-5v-2l-8 5-8-5v2z"/></svg>
+        <strong>Email:</strong>&nbsp;<a href="mailto:support@ngr.com">support@ngr.com</a>
+      </p>
+      <p>
+        <svg viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none"/><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.27.55 2.65.87 4.08.87a1 1 0 011 1v3.25a1 1 0 01-1 1A16.94 16.94 0 013 5a1 1 0 011-1h3.25a1 1 0 011 1c0 1.43.32 2.81.87 4.08a1 1 0 01-.21 1.11l-2.2 2.2z"/></svg>
+        <strong>Phone:</strong>&nbsp;<a href="tel:+919995796659">+91 99957 96659</a>
+      </p>
+      <p>
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1114.5 9 2.5 2.5 0 0112 11.5z"/></svg>
+        <strong>Address:</strong>&nbsp;Trivandrum, Kerala 695013
+      </p>
+    </div>
+
+    <form class="contact-form" method="post" action="" aria-label="Contact form">
+      {% csrf_token %}
+      {% if message_sent %}
+        <p class="success-message" role="alert">Thanks for reaching out! We'll respond shortly.</p>
+      {% endif %}
+      <input type="text" name="name" placeholder="Your Name" required aria-label="Name" autocomplete="name" />
+      <input type="email" name="email" placeholder="Your Email" required aria-label="Email" autocomplete="email" />
+      <textarea name="message" placeholder="Your Message" required aria-label="Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+
+</div>
+{% endblock %}

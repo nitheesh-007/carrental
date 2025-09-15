@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  {% if car %}
+    <h1>Book {{ car.name }}</h1>
+  {% else %}
+    <h1>Book a car</h1>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-success">Confirm Booking</button>
+  </form>
+{% endblock %}

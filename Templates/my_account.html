@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  body {
+    background-color: #fdf9f4;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .card {
+    border: none;
+    border-radius: 20px;
+    background-color: #fff9f2;
+    box-shadow: 0 10px 30px rgba(168, 124, 71, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(168, 124, 71, 0.25);
+  }
+
+  .card-header {
+    background: linear-gradient(135deg, #a87c47, #7b5e2a);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    padding: 1.2rem;
+  }
+
+  .card-header h4 {
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-family: 'Playfair Display', serif;
+    text-transform: uppercase;
+  }
+
+  .card-body {
+    padding: 2rem;
+  }
+
+  .card-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #7b4f24;
+    margin-top: 0.5rem;
+  }
+
+  .card-text {
+    font-size: 1.1rem;
+    color: #5f4631;
+    margin-top: 0.75rem;
+  }
+
+  .rounded-circle {
+    border: 4px solid #e3d1b8;
+    padding: 4px;
+    background-color: #fff;
+  }
+
+  .btn-outline-danger {
+    border-radius: 24px;
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    border: 2px solid #c05c5c;
+    color: #c05c5c;
+    transition: all 0.3s ease;
+    margin-top: 1.2rem;
+  }
+
+  .btn-outline-danger:hover {
+    background-color: #c05c5c;
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(192, 92, 92, 0.4);
+  }
+
+  @media (max-width: 576px) {
+    .card-title {
+      font-size: 1.3rem;
+    }
+    .card-text {
+      font-size: 1rem;
+    }
+  }
+</style>
+
+<div class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-header text-white text-center">
+          <h4 class="mb-0">My Account</h4>
+        </div>
+        <div class="card-body text-center">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/847/847969.png"
+            alt="Profile Icon"
+            class="rounded-circle mb-3"
+            width="100"
+            height="100"
+          />
+          <h5 class="card-title">{{ user.username|title }}</h5>
+          <p class="card-text"><strong>Email:</strong> {{ user.email }}</p>
+          <a href="{% url 'logout' %}" class="btn btn-outline-danger">Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

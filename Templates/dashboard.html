@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  body {
+    background-color: #f5f3ef;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .card {
+    border-radius: 16px;
+    background-color: #fff9f2;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  .card-header {
+    background: linear-gradient(135deg, #4a3c2b, #2b2b2b);
+    color: #fefefe;
+    padding: 1.2rem 1.5rem;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .table {
+    margin-top: 1rem;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .table thead {
+    background-color: #ede1d2;
+    color: #5a4630;
+    font-weight: bold;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+  }
+
+  .table tbody tr {
+    vertical-align: middle;
+    background-color: #fffefa;
+    transition: background-color 0.3s;
+  }
+
+  .table tbody tr:hover {
+    background-color: #f0e8dc;
+  }
+
+  .table td,
+  .table th {
+    padding: 1rem;
+  }
+
+  .table img {
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .text-muted {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    color: #7b6b57;
+  }
+
+  @media (max-width: 768px) {
+    .table thead {
+      font-size: 0.9rem;
+    }
+
+    .table td {
+      font-size: 0.95rem;
+      padding: 0.75rem;
+    }
+
+    .card-header {
+      font-size: 1.3rem;
+    }
+  }
+</style>
+
+<div class="container mt-5 mb-5">
+  <div class="card shadow">
+    <div class="card-header">
+      Dashboard
+    </div>
+    <div class="card-body">
+      {% if bookings %}
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle text-center">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Car</th>
+                <th>Period</th>
+                <th>Booked On</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for b in bookings %}
+              <tr>
+                <td><strong>{{ b.user.username }}</strong></td>
+                <td>
+                  <img src="{{ b.car.image.url }}" alt="{{ b.car.name }}" width="60" height="40" class="me-2">
+                  <div class="mt-2">{{ b.car.name }}</div>
+                </td>
+                <td>
+                  {{ b.start_date|date:"M d, Y" }}<br><strong>to</strong><br>{{ b.end_date|date:"M d, Y" }}
+                </td>
+                <td>{{ b.booked_on|date:"M d, Y H:i" }}</td>
+                <td><strong>₹{{ b.total_cost }}</strong></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted">No bookings available.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

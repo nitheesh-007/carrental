@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About Us - MyRental{% endblock %}
+
+{% block content %}
+<style>
+  .about-section {
+    background: linear-gradient(to right, #fffefb, #f6f2e9);
+    border-radius: 18px;
+    padding: 60px 40px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    font-family: 'Mulish', sans-serif;
+    animation: fadeIn 1.2s ease-in-out;
+  }
+
+  .about-section h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #d4af37;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #d4af37;
+    display: inline-block;
+    padding-bottom: 6px;
+  }
+
+  .about-section p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #4b4036;
+    margin-bottom: 20px;
+    max-width: 95%;
+  }
+
+  .about-image {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 20px;
+    border: 4px solid #d4af37;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .about-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.25);
+  }
+
+  @media (max-width: 768px) {
+    .about-section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .about-section h2 {
+      font-size: 2.2rem;
+    }
+
+    .about-image {
+      margin-top: 20px;
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="container about-section mt-5">
+  <div class="row align-items-center justify-content-between">
+    <div class="col-lg-6 col-md-6">
+      <h2>About Car Rental System</h2>
+      <p>
+        A car rental, hire car, or car hire agency is a company that rents automobiles for short periods of time, generally ranging from a few hours to a few weeks. It is often organized with numerous local branches, allowing users to return vehicles at different locations. These branches are typically located near airports or busy urban centers, with online booking options.
+      </p>
+      <p>
+        In addition to vehicle rentals, agencies usually offer extra products like insurance, GPS navigation, entertainment systems, portable WiFi, child safety seats, and even mobile phone rental, creating a complete travel convenience package.
+      </p>
+    </div>
+    <div class="col-lg-5 col-md-6 text-center">
+      <img 
+        src="https://kalisz.premiumarena.pl/assets/akol/2859/20250404104000_5962154_z2.jpg" 
+        alt="Luxury car in our fleet" 
+        class="about-image"
+      >
+    </div>
+  </div>
+</div>
+{% endblock %}
